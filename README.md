@@ -16,10 +16,10 @@ Include the build version, route, stage and an in-game screenshot.
 
 ## Play it
 
-The latest release is **[v0.9.5](https://github.com/retro-trans/SRW-MX-Portable/releases/tag/v0.9.5)**
-for PSP and PS2. It fixes the PS2 player-turn freeze when opening the battle
-forecast. The PSP build carries the matching title screen version and the
-v0.9.0 game content. [Release notes](docs/releases/v0.9.5.md)
+The latest release is **[v0.9.7](https://github.com/retro-trans/SRW-MX-Portable/releases/tag/v0.9.7)**
+for PSP and PS2. It fixes the PS2 Learn Skills confirmation, Level Up
+popup, and Parts inventory. The PSP title screen shows the matching
+version. [Release notes](docs/releases/v0.9.7.md)
 
 ### Apply
 
@@ -30,10 +30,11 @@ Japanese or published English ISO. To use a bare patch directly, choose
 
 | Your source | Download |
 |---|---|
-| Japanese PSP, ULJS-00041 | [Full PSP patch](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.5/SRWMX-English-v0.9.5.xdelta) |
-| Published English PSP v0.9.0 | [PSP upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.5/SRWMX-English-v0.9.0-to-v0.9.5.xdelta) |
-| Japanese PS2, SLPS-25345 | [Full PS2 patch](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.5/SRWMX-PS2-English-v0.9.5.xdelta) |
-| Published English PS2 v0.9.0 | [PS2 upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.5/SRWMX-PS2-English-v0.9.0-to-v0.9.5.xdelta) |
+| Japanese PSP, ULJS-00041 | [Full PSP patch](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-English-v0.9.7.xdelta) |
+| Published English PSP v0.9.5 | [PSP upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-English-v0.9.5-to-v0.9.7.xdelta) |
+| Japanese PS2, SLPS-25345 | [Full PS2 patch](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.7.xdelta) |
+| Published English PS2 v0.9.5 | [PS2 upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.5-to-v0.9.7.xdelta) |
+| English PS2 v0.9.6 test build | [PS2 test-build upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.6-to-v0.9.7.xdelta) |
 
 Keep checksum verification enabled. Older public releases can use the
 catalog upgrade routes. The patches also work with xdelta3.

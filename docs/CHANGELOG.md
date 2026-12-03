@@ -1,5 +1,32 @@
 # Changelog
 
+## Public v0.9.7 — PS2 Learn Skills, Level Up, and Parts fixes
+
+- Released the PS2 v0.9.7 test ISO with its Learn Skills, Level Up, and
+  Parts corrections. It retains the battle forecast fix from v0.9.5.
+- Stamped the PSP title screen v0.9.7 to match the PS2 release.
+- Packaged bare xdelta patches from the Japanese ISOs and public v0.9.5
+  for both platforms, plus the PS2 v0.9.6 test upgrade.
+  [Release notes](releases/v0.9.7.md)
+
+## v0.9.7 — PS2 Level Up and Parts test build, 2026-12-03
+
+- Translated the Level Up heading and gave its post-battle skill formatter
+  six independent 256-byte rows. Long skill names and levels now draw on
+  their own rows.
+- Fit Parts inventory names to the space before the Left and Total counts.
+  High Performance Sight and Anti-Beam Coating retain their full names.
+- Verified the native Level Up writer and draw calls, 39 Parts name cases,
+  and the v0.9.6 skill confirmation regressions.
+
+## v0.9.6 — PS2 Learn Skills test build, 2026-12-03
+
+- Fixed the translated Learn Skills confirmation. Its opening text now
+  copies through the terminator and works at any byte alignment.
+- Verified the native confirmation, purchase, and cancellation handlers for
+  Leadership, EXP Up, and Attacker, including exact and insufficient PP.
+  The test build inherits the PS2 forecast fix from public v0.9.5.
+
 ## Public v0.9.5 — PS2 player-turn freeze fix
 
 - Released the hardware-confirmed PS2 forecast fix with the same ISO as the
