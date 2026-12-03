@@ -6,7 +6,7 @@
   Parts corrections. It retains the battle forecast fix from v0.9.5.
 - Stamped the PSP title screen v0.9.7 to match the PS2 release.
 - Packaged bare xdelta patches from the Japanese ISOs and public v0.9.5
-  for both platforms, plus the PS2 v0.9.6 test upgrade.
+  for both platforms.
   [Release notes](releases/v0.9.7.md)
 
 ## v0.9.7 — PS2 Level Up and Parts test build, 2026-12-03

@@ -34,7 +34,6 @@ Japanese or published English ISO. To use a bare patch directly, choose
 | Published English PSP v0.9.5 | [PSP upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-English-v0.9.5-to-v0.9.7.xdelta) |
 | Japanese PS2, SLPS-25345 | [Full PS2 patch](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.7.xdelta) |
 | Published English PS2 v0.9.5 | [PS2 upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.5-to-v0.9.7.xdelta) |
-| English PS2 v0.9.6 test build | [PS2 test-build upgrade](https://github.com/retro-trans/SRW-MX-Portable/releases/download/v0.9.7/SRWMX-PS2-English-v0.9.6-to-v0.9.7.xdelta) |
 
 Keep checksum verification enabled. Older public releases can use the
 catalog upgrade routes. The patches also work with xdelta3.
