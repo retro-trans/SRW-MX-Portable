@@ -23,6 +23,8 @@ SOURCE_VERSION = '0.1.8'
 SCENES = ('i056a', 'i056b', 's0560', 'i057a', 'i057b', 's0570')
 BASE = ROOT/'work/build/ps2'/('stage30_'+VERSION)
 BIAS = 0xff000
+PSP_DEPLOYMENT_TABLE = 0x27ba7c
+STORY_DEPLOYMENTS = ((29, 12, 's0560', 46), (30, 10, 's0570', 132))
 
 
 def patch_stage(original, psp):
@@ -66,19 +68,19 @@ def patch_stage(original, psp):
     return bytes(out)
 
 
-def deployments(psp, sec, original_fix):
+def deployments(psp, sec, boot, original_fix):
+    offsets = struct.unpack_from('<1001I', boot, PSP_DEPLOYMENT_TABLE)
     result={}
-    for name,index in [('s0560',150),('s0570',152)]:
-        matches=[];at=sec[9]*2048
-        while (at:=psp.find(b'UNTD',at,sec[10]*2048))>=0:
-            if struct.unpack_from('<I',psp,at+4)[0]==910 and psp[at+24:at+32].split(b'\0')[0]==name.encode():
-                n=struct.unpack_from('<I',psp,at+40)[0]
-                end=at+((44+n*192+2047)//2048)*2048
-                matches.append(psp[at:end])
-            at+=4
-        assert len(matches)==1,name
-        raw=matches[0];assert struct.unpack_from('<2I',raw,4)==(910,90)
-        result[index]=raw
+    # Deployment group order is independent of the numeric scene suffixes.
+    for _, group, name, count in STORY_DEPLOYMENTS:
+        index = 7*20 + group
+        start, end = ((sec[9]+offset)*2048 for offset in offsets[index:index+2])
+        assert start < end <= sec[10]*2048
+        raw = psp[start:end]
+        assert raw[:4] == b'UNTD' and struct.unpack_from('<2I',raw,4) == (910,90)
+        assert raw[24:32].split(b'\0')[0] == name.encode()
+        assert struct.unpack_from('<I',raw,40)[0] == count
+        result[index] = raw
     # Database IDs in deployment records are native on both platforms. Only
     # the previously empty enemy Dragoon row 156 requires an added PS2 row.
     pfix=(ROOT/'work/build/STATIC2_ADD.orig').read_bytes()
@@ -233,7 +235,7 @@ def prepare():
     psec=struct.unpack_from('<18I',boot,0x2791f0);pscripts=struct.unpack_from('<204I',boot,0x27ca20)
     pfix=(ROOT/'work/build/STATIC2_ADD.orig').read_bytes()
     native_fix=(ROOT/'work/source/ps2/FIX00.DAT').read_bytes()
-    new_units=deployments(psp,psec,native_fix)
+    new_units=deployments(psp,psec,boot,native_fix)
     map_table=struct.unpack_from('<1001I',elf,0x37f060)
     a=maps[(sec[7]+map_table[90])*2048:(sec[7]+map_table[91])*2048]
     b=psp[(psec[7]+map_table[90])*2048:(psec[7]+map_table[91])*2048]
@@ -340,11 +342,12 @@ def prepare():
     report=dict(version=VERSION,source_build=SOURCE_VERSION,scene_count=203,scenes=scenes,
         script_sector_table_va=hex(table),script_name_table_va=hex(table+name_offset),
         scenario_id=68,location_id=68,chapter=7,location_order=[29,30,31,32,33,68,34],
-        story_order=[dict(number=29,group=12,scene='s0570',title='What Gnaws at the "Heart"'),
-                     dict(number=30,group=10,scene='s0560',title='Zeorymer Sorties at Dawn')],
+        story_order=[dict(number=29,group=12,scene='s0560',title='What Gnaws at the "Heart"'),
+                     dict(number=30,group=10,scene='s0570',title='Zeorymer Sorties at Dawn')],
         native_map_id=90,native_map_dimensions=[24,32],all_terrain_ids_match=True,
         ps2_map_bytes_preserved=True,psp_portrait_cache_adapted_without_changing_jump_indexes=True,
-        deployments=[dict(scene='s0570',chapter=7,group=12,units=132),dict(scene='s0560',chapter=7,group=10,units=46)],
+        deployments=[dict(scene=name,chapter=7,group=group,units=count)
+                     for _,group,name,count in STORY_DEPLOYMENTS],
         added_unit=dict(id=156,template_id=69,name='Dragoon',native_weapons=[301,302,303,304]),
         added_pilots=[dict(id=431,name='Aqua',native_portrait=315,native_caption_bank=315),
                       dict(id=432,name='Aqua',native_portrait=315,native_caption_bank=315)],

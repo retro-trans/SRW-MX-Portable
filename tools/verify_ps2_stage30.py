@@ -70,7 +70,8 @@ def native_checks(elf, maps, stage, info, static, pack):
         assert reads[-1]['sha256']==scene['target_sha256'];assert u.mem_read(dest,4)==b'SRWL'
         script_checks.append(dict(scene=name,**reads[-1]))
     deployments=[]
-    deployment_cases = [(12,'s0570',132),(10,'s0560',46)]
+    deployment_cases = [(entry['group'], entry['scene'], entry['units'])
+                        for entry in info['deployments']]
     if info.get('stage28_port'):
         deployment_cases.append((8,'s0550',34))
     for group,name,count in deployment_cases:

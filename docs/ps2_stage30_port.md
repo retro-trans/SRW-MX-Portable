@@ -1,17 +1,19 @@
 # PSP second extra scenario — local PS2 0.1.9 candidate
 
 0.1.9 adds PSP scenario 30, **Zeorymer Sorties at Dawn**, together with its
-reworked scenario 29, **What Gnaws at the "Heart"**. PSP s0570 is scenario 29,
-and s0560 is scenario 30. Earlier preliminary notes calling s0570 the extra
-scenario 30 were inaccurate. See the [PSP scenario list](https://srw.wiki.cre.jp/wiki/全話一覧/MX_PORTABLE)
-and [original PS2 list](https://srw.wiki.cre.jp/wiki/全話一覧/MX).
+reworked scenario 29, **What Gnaws at the "Heart"**. The PS2 port mapped the
+two battle deployments by their scene suffixes and loaded them in reverse.
+The v0.9.8 PS2 test build follows the original PSP deployment table. Scenario
+29 is `s0560` (group 12), and scenario 30 is `s0570` (group 10). See the
+[PSP scenario list](https://srw.wiki.cre.jp/wiki/全話一覧/MX_PORTABLE) and
+[original PS2 list](https://srw.wiki.cre.jp/wiki/全話一覧/MX).
 
 The existing first five locations in chapter index 7 retain their IDs. New
 location/scenario 68 uses deployment group 12 before existing location 34,
 group 10. The native seven-slot list is now `[29,30,31,32,33,68,34]`.
-No campaign save structure grows. Existing save migration is not implemented:
-test with a new game and a separate card. Stage 29's closing scene retains
-the PSP route-choice events before the new stage 30.
+No campaign save structure grows. Existing save migration is not implemented.
+The PSP route choice is in `i057a`, the closing scene of scenario 30 in the
+corrected build. The previous PS2 order ran this scene after scenario 29.
 
 Six reviewed English scenes replace the three original s0560 scenes and add
 the three s0570 scenes. The executable's scene name/sector tables now have

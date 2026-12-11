@@ -1,5 +1,26 @@
 # PS2 early route choice / repeated dialogue report — 2026-10-25
 
+## Reversed deployments isolated and corrected — 2026-12-11
+
+The v0.9.7 PS2 patch unlocked locations and displayed titles in the proper
+order, but its deployment lookup loaded the wrong battle for each title.
+The native PSP deployment table maps group 12 to `s0560` (Aqua’s Dragoon
+sortie) and group 10 to `s0570` (the reunion and upgraded unit). The PS2 port
+reversed these assignments. This accounts for the early upgrade and route
+choice described below, and for the later event putting Aqua back in the
+Dragoon. The reported crash itself has yet to be reproduced in gameplay.
+
+Local PS2 v0.9.8 corrects the two deployment records and their sector
+boundaries while preserving the scenario IDs, titles, dialogue and the
+original commands. The native PS2 loader resolves both battles in the PSP
+order, and the ending advances to the expected chapter for either route.
+The test build is intended for an in-game checkpoint from before entering
+scenario 29. Recovery from a save made after the reversed event is unverified.
+
+The sections below document the original audits and their interpretation at
+the time. They checked the scenario titles and scripts independently and did
+not verify which script the PSP deployment lookup opened for each location.
+
 ## Chapter-30 lockout reproduced — 2026-10-26
 
 Reporter confirms **v0.4.38, Earth**. New screenshot shows all seven Hades

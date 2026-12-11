@@ -185,10 +185,12 @@ PSP→PS2 save-field map:
   **0** and **1**, group **4**, scenes `s00r00` and `s00s00`.
   First-chapter location order is `[4,0,2]` by group. Stock saves do not
   already contain the new first-location meaning.
-- Added scenario 30, **Zeorymer Sorties at Dawn**: scenario/location ID
-  **68**, chapter **7**, group **10**, scene `s0560`.
-- PSP reworked scenario 29, **What Gnaws at the "Heart"**: chapter 7,
-  group **12**, scene `s0570`. Do not swap these using their filenames.
+- PSP reworked scenario 29, **What Gnaws at the "Heart"**: scenario/location
+  ID **68** on patched PS2 (**66** on PSP), chapter **7**, group **12**,
+  scene `s0560` in the corrected PS2 v0.9.8 build.
+- Scenario 30, **Zeorymer Sorties at Dawn**: scenario/location ID **34**,
+  chapter **7**, group **10**, scene `s0570` in the corrected build. Older PS2
+  patches loaded the two deployments in reverse, using these same location IDs.
   Patched chapter-7 global location order is `[29,30,31,32,33,68,34]`;
   group order `[0,2,4,6,8,12,10]`. Preserve branching/unlock prerequisites.
 - Added native records: enemy unit **156** based on native Dragoon **69**;

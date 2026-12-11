@@ -1,5 +1,15 @@
 # Changelog
 
+## v0.9.8 — PS2 scenarios 29 and 30
+
+- Restored the original Portable battle order on PS2. Aqua sorties in the
+  Dragoon in scenario 29 and rejoins Hugo in Garmraid Blaze or Cerberus
+  Ignited in scenario 30.
+- Verified the native PS2 deployment loader and both route endings.
+- Stamped both title screens v0.9.8. PSP changes are limited to the version.
+- Packaged bare xdelta patches for both Japanese ISOs and public v0.9.7.
+  [Release notes](releases/v0.9.8.md)
+
 ## Public v0.9.7 — PS2 Learn Skills, Level Up, and Parts fixes
 
 - Released the PS2 v0.9.7 test ISO with its Learn Skills, Level Up, and
