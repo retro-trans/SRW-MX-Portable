@@ -48,7 +48,9 @@ SITES = [
 ]
 
 
-def rasterize(baseline_fix=True):
+def rasterize(baseline_fix=True, horizontal_fix=False):
+    # Keep the old rasterizer available for reproducing historical builds.
+    assert not horizontal_fix or baseline_fix
     low_font = ImageFont.truetype(latin.FONT, 20)
     high_font = ImageFont.truetype(latin.FONT, 80)
     table = bytearray(384 * 4)
@@ -89,9 +91,20 @@ def rasterize(baseline_fix=True):
             assert (full[2]-full[0], full[3]-full[1]) == (mask[2]-mask[0], mask[3]-mask[1]), char
             target_height = full[3]-full[1] if baseline_fix else (bounds[3]-bounds[1])*4
             target_y = full[1] if baseline_fix else bounds[1]*4
-            ink = source.crop(full).resize(((bounds[2]-bounds[0])*4,
-                                           target_height), Image.LANCZOS)
-            glyph.paste(ink, (target_x*4, target_y))
+            if horizontal_fix:
+                # The 20px hinted bounds determine the established advance,
+                # but the 80px outline already has the correct stroke weight.
+                # Resizing a 10px-wide high-resolution l to a 16px hinted box
+                # makes its stem disproportionately heavy. Preserve the ink
+                # at native 4x resolution and center it within the old span.
+                ink = source.crop(full)
+                span = width*4 if char in latin.DIGITS else (bounds[2]-bounds[0])*4
+                target_x_high = max(0, (span-ink.width)//2)
+            else:
+                ink = source.crop(full).resize(((bounds[2]-bounds[0])*4,
+                                               target_height), Image.LANCZOS)
+                target_x_high = target_x*4
+            glyph.paste(ink, (target_x_high, target_y))
             if baseline_fix:
                 assert full[3] <= HIGH_CELL-2, (char, full, 'descender guard')
                 assert target_y == full[1] and ink.height == full[3]-full[1]
@@ -109,6 +122,8 @@ def rasterize(baseline_fix=True):
             entry.update(baseline=74,ink_bounds=ink_bounds,
                          source_bounds=full if bounds else None,
                          vertical_rescaling=False)
+            if horizontal_fix:
+                entry['horizontal_rescaling']=False
         metadata.append(entry)
     return bytes(table), bytes(data), preview, metadata
 
@@ -258,14 +273,15 @@ def assemble(table_va, atlas_va, state_va, code_va, count, uniform_aspect=False)
     return code, entries, [(va,bytes(ks.asm('j %d'%entries[n],va)[0]),n) for va,n in hooks], source
 
 
-def patch_elf(original, evidence, baseline_fix=True):
+def patch_elf(original, evidence, baseline_fix=True, horizontal_fix=True):
     original=bytes(original);data=bytearray(original);evidence=Path(evidence)
     evidence.mkdir(parents=True,exist_ok=True)
     assert data[:16]==bytes.fromhex('7f454c46010101000000000000000000')
     assert struct.unpack_from('<H',data,44)[0]==3
     assert data[148:180]==bytes(32)
     assert struct.unpack_from('<I',data,0x131d78-FILE_BIAS)[0]==0x27bdfff0
-    table,atlas,preview,meta=rasterize(baseline_fix=baseline_fix)
+    table,atlas,preview,meta=rasterize(baseline_fix=baseline_fix,
+                                      horizontal_fix=baseline_fix and horizontal_fix)
     table_va=SEGMENT_VA;state_va=table_va+len(table);atlas_va=(state_va+16+127)&~127
     code_va=atlas_va+len(atlas)
     code,entries,hooks,source=assemble(table_va,atlas_va,state_va,code_va,len(meta))
@@ -298,6 +314,8 @@ def patch_elf(original, evidence, baseline_fix=True):
     if baseline_fix:
         report.update(font_revision='shared_high_resolution_baseline',baseline=74,
                       vertical_glyph_rescaling=False,descender_guard_rows=2)
+        if horizontal_fix:
+            report.update(horizontal_glyph_rescaling=False)
     (evidence/'patch.json').write_text(json.dumps(report,indent=2)+'\n',encoding='utf8')
     return bytes(data),report
 

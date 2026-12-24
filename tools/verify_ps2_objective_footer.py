@@ -14,10 +14,10 @@ OBJ=0x810000
 TITLE='Shine of the Red Dragon'
 
 
-def draw(elf,chapter,x=12,y=38):
+def draw(elf,chapter,x=12,y=38,title=TITLE):
     u=vm(elf);put(u,OBJ+0x9c,x);put(u,OBJ+0xa0,y)
     put(u,OBJ+0x230,chapter);put(u,OBJ+0x234,0x850100)
-    u.mem_write(0x850100,it.encode(TITLE));seen=[]
+    u.mem_write(0x850100,it.encode(title));seen=[]
     def service(m,pc,size,user):
         if pc==0x36a980:
             fmt=cstr(m,m.reg_read(r.UC_MIPS_REG_A1)).decode('ascii')

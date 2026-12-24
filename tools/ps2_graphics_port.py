@@ -64,26 +64,32 @@ def fake_tx48(data,row):
     return header+pal+px
 
 
+PS2_FORECAST_BADGES={'00':('AT','AT'),'01':('CT','CT'),'02':('SUP','SP'),
+                     '03':('SIM','SM'),'04':('SHP','SH'),'05':('AST','AS'),
+                     '26':('EVD','EV'),'27':('DEF','DF')}
+PS2_FORECAST_LABELS={name:text for suffix,texts in PS2_FORECAST_BADGES.items()
+                     for name,text in zip(('IM_IC'+suffix,'IM_IC'+suffix+'S'),texts)}
+
+
 def redraw_forecast_badge(fake,text):
-    """Native AT/CT tiles are 24x24 inside a padded 32x32 texture."""
-    assert text in ('AT','CT')
+    """Fit PS2 action badges to their actual opaque native crop."""
     pal,(kind,w,h,offset)=wnd.palette(fake,0)
-    assert (kind,w,h)==(1,32,32)
+    assert kind==1 and w==h
     raw=fake[offset:offset+w*h]
     visible=Image.new('L',(w,h));visible.putdata([255 if pal[v][3] else 0 for v in raw])
-    assert visible.getbbox()==(0,0,24,24)
-    cap=12
-    while wnd.render_text(text,cap,1000).width>18:cap-=1
-    assert cap>=10
+    side=36 if w==64 else 24
+    assert (w,side) in ((64,36),(32,24)) and visible.getbbox()==(0,0,side,side)
+    cap=17 if side==36 else 12
+    while wnd.render_text(text,cap,1000).width>side-6:cap-=1
     boxes=wnd.BOXES
     try:
-        wnd.BOXES={**boxes,'small':(2,2,22,22,cap)}
-        pixels,_,_=wnd.redraw(fake,0,text,'small')
+        wnd.BOXES={**boxes,'forecast':(2,2,side-2,side-2,cap)}
+        pixels,_,_=wnd.redraw(fake,0,text,'forecast')
     finally:wnd.BOXES=boxes
     mask=wnd.render_text(text,cap,1000)
-    ox=2+(20-mask.width)//2;oy=2+(20-mask.height)//2
+    ox=2+(side-4-mask.width)//2;oy=2+(side-4-mask.height)//2
     return pixels,dict(cap_height=cap,ink_box=[ox,oy,ox+mask.width,oy+mask.height],
-                       visible_box=[0,0,24,24],inner_box=[2,2,22,22],horizontal_rescaling=False)
+                       visible_box=[0,0,side,side],inner_box=[2,2,side-2,side-2],horizontal_rescaling=False)
 
 
 STATUS_LABELS={'IM_IC07':'ST','IM_IC08':'WP','IM_IC09':'MB',
@@ -125,7 +131,8 @@ def window_graphics(original):
             row=by_name[name];assert row['psm']==19
             entry=entries[str(key)];kind=wnd.kind_of(entry);text=entry.get('en_icon') or entry['en']
             fake=fake_tx48(original,row)
-            if name in ('IM_IC00S','IM_IC01S'):
+            if name in PS2_FORECAST_LABELS:
+                text=PS2_FORECAST_LABELS[name]
                 px,_=redraw_forecast_badge(fake,text)
             elif name in STATUS_LABELS:
                 assert text==STATUS_LABELS[name]

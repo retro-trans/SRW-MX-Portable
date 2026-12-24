@@ -1,5 +1,96 @@
 # Changelog
 
+## v0.9.15 — public PS2 and PSP release
+
+- Published the PS2 fixes from test builds v0.9.9 through v0.9.15.
+- Updated the PSP title footer and kept the v0.9.8 game content.
+
+## v0.9.15 — PS2 Objectives stage label test build, 2026-12-24
+
+- Restore the Stage label before the number in the Objectives pop-up.
+- Restore Final Stage for the original final-stage footer. Keep the stage
+  titles and the original numbering rules.
+- Verify both footer layouts through the native text renderer, including
+  one- and two-digit stage numbers. In-game visual testing is pending.
+
+## v0.9.14 — PS2 Parts and Pilot Training test build, 2026-12-24
+
+- Localize the remaining standalone Unit Upgrade title strings.
+- Copy the complete Remove label in the Parts menu, including its terminator.
+- Separate the Raise Stats PP labels from their values, align the resulting
+  stat before the opening parenthesis, and center the gain inside the brackets.
+- Use PP Cost in Learn Skills and keep current and purchasable skill names
+  within their columns. Reword overflowing descriptions to fit two lines.
+- Verify all 104 skill description lines, the Parts copy, and numeric
+  alignment with the native font routines. In-game visual testing is pending.
+
+## v0.9.13 — PS2 popup and intermission alignment test build, 2026-12-24
+
+- Widen the battle Counter action menu and center all three action labels.
+- Widen the unit upgrade selection window to fit Weapons and center its
+  entries. Center both Pilot Training choices within their existing window.
+- Translate the unit upgrade screen heading as Unit Upgrade.
+- Align the intermission Scene label, number and title vertically. Right-align
+  Funds, Turns, Stages Cleared and Sorties at the same numeric column edge.
+- Right-align the Save and Load Data footer values, leaving room for the
+  Funds and Scene labels, empty placeholders and eight-digit fund totals.
+- Native draw and string checks passed. The build verifies the ISO9660/UDF
+  executable readback and version footer. In-game visual verification remains
+  pending.
+
+## v0.9.12 — PS2 search, menu and battle HUD test build, 2026-12-24
+
+- Center Skill Search and Ability Search entries using the actual native font
+  advances. Translate the Allied Units Mobility, Armor and empty Parts labels.
+- Translate all remaining System settings help lines and the End Phase prompt.
+- Right-align Will requirements and EN costs before their opening parentheses;
+  center the current amounts within the parentheses in both weapon data modes.
+- Refit all sixteen large and small forecast action badges to their actual
+  36px and 24px native frames, including AT, CT, EVD and DEF. Increase the
+  active Spirit label separation on both sides and translate Soul.
+- Clear the entire original Japanese lettering area on both battle Will plates.
+- Native menu, help, weapon numeric, dialogue and texture bounds checks passed.
+  ISO9660/UDF readback and the version footer are checked by the build.
+  In-game visual and physical PS2 verification remain pending.
+
+## v0.9.11 — PS2 font weight test build, 2026-12-24
+
+- Preserve the original 80px Genei LateGo outlines in the 96px native atlas.
+  Previously, fitting those outlines into 20px hinted bounds multiplied the
+  width of `l` by 1.60 and `i` by 1.45.
+- All 85 visible Latin glyphs retain their natural high-resolution horizontal
+  shape and the established baseline. The 86-entry advance table, including
+  the space, remains byte-identical, keeping dialogue and UI fit unchanged.
+- Native width, texture sampling bounds, glyph upload, Japanese fallback and
+  dialogue wrap checks passed. In-game visual verification is pending.
+
+## v0.9.10 — PS2 dialogue wrapping test build, 2026-12-24
+
+- Reflow overflowing campaign dialogue after native name substitution, using
+  the original font width and up to three rows before reducing the width.
+- If three rows are insufficient, apply one horizontal dimension to the
+  entire page. Preserve original glyph height, text color and row positions.
+- Preserve fitting authored line breaks and plain system messages.
+  Native dialogue text, script commands and save data retain their formats.
+- Verified the native extraction, width measurement, draw arguments, Latin
+  glyph vertices and editable-name expansion. In-game visual and hardware
+  performance verification remain pending.
+
+## v0.9.9 — PS2 UI and proofreading test build, 2026-12-24
+
+- Adjusted Rename and character setup positions, centered weapon flag glyphs
+  and parenthesized SP/Will/EN values, and changed the space terrain label to S.
+- Localized active Spirit icons, including Flash; shortened eight Spirit
+  descriptions to fit the narrower Spirit Search panel.
+- Expanded native skill-name scratch rows and shortened overly wide status
+  skill labels (Shield Def, Assist Atk and Comp. Spirit).
+- Applied the approved campaign corrections and standardized Souichi Yagumo
+  in the current translation and PS2 database, library and campaign strings.
+- Updated 970 reviewer proposal cells across both proofreading sheets and
+  rewrapped 18 affected rows. All 18 pass the sheet fit checks.
+- Native font execution, ISO9660/UDF resource readback and the v0.9.9 title
+  footer were verified. In-game visual and physical PS2 playtesting are pending.
+
 ## v0.9.8 — PS2 scenarios 29 and 30
 
 - Restored the original Portable battle order on PS2. Aqua sorties in the
