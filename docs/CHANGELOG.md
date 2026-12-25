@@ -4,7 +4,7 @@
 
 - Published the PS2 fixes from test builds v0.9.9 through v0.9.15.
 - Updated the PSP title footer and kept the v0.9.8 game content.
-- Credited tsuki_mous for proofreading.
+- Credited ArmedNeko45 for proofreading.
 
 ## v0.9.15 — PS2 Objectives stage label test build, 2026-12-24
 

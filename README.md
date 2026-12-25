@@ -124,7 +124,7 @@ accompany the patch. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 |---|---|
 | Project lead | pow |
 | Playtester | Melfice |
-| Proofreader | tsuki_mous |
+| Proofreader | ArmedNeko45 |
 | Translation, tooling and reverse engineering assistance | OpenAI Codex models, directed by pow |
 | Terminology reference | [Akurasu's MX wiki](https://akurasu.net/wiki/Super_Robot_Wars/MX) |
 | Patch packaging and verification | [Retro Trans Tools](https://github.com/retro-trans/retro-trans-tools) |
